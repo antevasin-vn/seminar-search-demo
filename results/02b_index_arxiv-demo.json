@@ -1,0 +1,14 @@
+{
+  "index": "arxiv-demo",
+  "refresh_during_load": "-1",
+  "vectors": true,
+  "shards": 3,
+  "replicas": 1,
+  "docs_ok": 100000,
+  "errors": 0,
+  "seconds": 62.2,
+  "papers_per_s": 1608.8,
+  "docs_count": 100000,
+  "size_primaries_gb": 0.739,
+  "size_total_gb": 1.548
+}

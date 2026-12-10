@@ -1,0 +1,14 @@
+{
+  "index": "bench-refresh-1s",
+  "refresh_during_load": "1s",
+  "vectors": true,
+  "shards": 3,
+  "replicas": 1,
+  "docs_ok": 100000,
+  "errors": 0,
+  "seconds": 39.0,
+  "papers_per_s": 2566.0,
+  "docs_count": 100000,
+  "size_primaries_gb": 1.184,
+  "size_total_gb": 2.349
+}

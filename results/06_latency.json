@@ -1,0 +1,49 @@
+{
+  "queries": 100,
+  "hybrid_mode": "auto",
+  "slide25_latency_took_ms": {
+    "bm25": {
+      "p50": 5,
+      "p95": 10,
+      "mean": 6.3
+    },
+    "knn": {
+      "p50": 3,
+      "p95": 7,
+      "mean": 3.8
+    },
+    "hybrid": {
+      "p50": 7,
+      "p95": 12,
+      "mean": 8.7
+    }
+  },
+  "client_wall_ms": {
+    "bm25": {
+      "p50": 7.3,
+      "p95": 12.5,
+      "mean": 8.6
+    },
+    "knn": {
+      "p50": 5.8,
+      "p95": 10.4,
+      "mean": 6.6
+    },
+    "hybrid": {
+      "p50": 10.4,
+      "p95": 15.2,
+      "mean": 11.7
+    }
+  },
+  "query_encoding_ms": {
+    "p50": 8.4,
+    "p95": 46.7,
+    "mean": 16.9
+  },
+  "R3_target_p95_ms": 200,
+  "R3_met": {
+    "bm25": true,
+    "knn": true,
+    "hybrid": true
+  }
+}

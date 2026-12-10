@@ -1,0 +1,48 @@
+# Cụm 3 node Elasticsearch cho demo seminar (slide 12, 23, 25)
+# Chạy: bash start_cluster.sh  (hoặc docker compose up -d)   Dừng: docker compose down   Xóa dữ liệu: docker compose down -v
+# Máy RAM 8 GB: ES_HEAP=512m ES_MEM=1g bash start_cluster.sh
+# Image Elasticsearch có sẵn bản cho chip Apple (arm64) và Intel.
+x-es-common: &es-common
+  image: docker.elastic.co/elasticsearch/elasticsearch:${ES_VERSION:-8.15.3}
+  environment: &es-env
+    cluster.name: arxiv-demo
+    discovery.seed_hosts: es01,es02,es03
+    cluster.initial_master_nodes: es01,es02,es03
+    xpack.security.enabled: "false"
+    # trial bật retriever rrf (cần license trả phí) trong 30 ngày; hết hạn thì dùng --hybrid app
+    xpack.license.self_generated.type: trial
+    ES_JAVA_OPTS: "-Xms${ES_HEAP:-1g} -Xmx${ES_HEAP:-1g}"
+  ulimits:
+    memlock: { soft: -1, hard: -1 }
+  mem_limit: ${ES_MEM:-2g}
+  networks: [esnet]
+
+services:
+  es01:
+    <<: *es-common
+    container_name: es01
+    environment: { <<: *es-env, node.name: es01 }
+    volumes: [esdata01:/usr/share/elasticsearch/data]
+    ports: ["9200:9200"]
+  es02:
+    <<: *es-common
+    container_name: es02
+    environment: { <<: *es-env, node.name: es02 }
+    volumes: [esdata02:/usr/share/elasticsearch/data]
+  es03:
+    <<: *es-common
+    container_name: es03
+    environment: { <<: *es-env, node.name: es03 }
+    volumes: [esdata03:/usr/share/elasticsearch/data]
+  kibana:
+    image: docker.elastic.co/kibana/kibana:${ES_VERSION:-8.15.3}
+    container_name: kibana
+    profiles: [kibana]          # chỉ chạy khi: docker compose --profile kibana up -d
+    environment:
+      ELASTICSEARCH_HOSTS: http://es01:9200
+    ports: ["5601:5601"]
+    depends_on: [es01]
+    networks: [esnet]
+
+volumes: { esdata01: {}, esdata02: {}, esdata03: {} }
+networks: { esnet: {} }

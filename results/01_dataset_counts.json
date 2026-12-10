@@ -1,0 +1,19 @@
+{
+  "input": "../data/arxiv-parquet/data",
+  "slide4_table": {
+    "Full snapshot, all subjects": 3224635,
+    "Keep computer science (cs.*), primary category": 842828,
+    "Drop withdrawn, empty, duplicates": 841270,
+    "Test set: most recent cs.* papers": 100000
+  },
+  "dropped": {
+    "withdrawn": 1555,
+    "empty": 3,
+    "duplicates": 0
+  },
+  "test_set_date_range": [
+    "2026-04-14",
+    "2026-10-22"
+  ],
+  "seconds": 53.6
+}

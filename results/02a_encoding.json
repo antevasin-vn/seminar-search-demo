@@ -1,0 +1,8 @@
+{
+  "model": "intfloat/multilingual-e5-small",
+  "papers": 100000,
+  "dims": 384,
+  "minutes": 13.74,
+  "papers_per_s": 121.3,
+  "device": "mps:0"
+}

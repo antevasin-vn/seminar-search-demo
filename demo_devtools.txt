@@ -1,0 +1,50 @@
+# Lệnh cho Kibana Dev Tools (http://localhost:5601/app/dev_tools#/console)
+# Dùng khi quay video slide 23. Không có Kibana thì dùng curl ở cuối file.
+
+### 3 · Analyze text (slide 6) – stemming của analyzer english
+POST _analyze
+{ "analyzer": "english",
+  "text": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding" }
+
+POST _analyze
+{ "analyzer": "standard", "text": "Transformers for Language Understanding" }
+
+### 5 · Shards across nodes (slide 12)
+GET _cat/nodes?v&h=name,node.role,master,heap.percent
+GET _cat/shards/arxiv-demo?v&h=index,shard,prirep,state,docs,store,node
+
+### 1 · Search three ways – BM25 (kNN và hybrid cần vector: chạy python 03_search.py "...")
+GET arxiv-demo/_search
+{ "size": 5, "_source": ["title", "year"],
+  "query": { "multi_match": { "query": "machine unlearning", "fields": ["title^2", "abstract"] } } }
+
+### 2 · Explain a ranking (slide 10) – thay <id> bằng _id của kết quả đầu ở lệnh trên
+GET arxiv-demo/_explain/<id>
+{ "query": { "multi_match": { "query": "machine unlearning", "fields": ["title^2", "abstract"] } } }
+
+### Per-shard scoring (slide 14) – so điểm của cùng truy vấn
+GET arxiv-demo/_search?search_type=query_then_fetch
+{ "size": 3, "_source": ["title"], "query": { "match": { "abstract": "unlearning" } } }
+GET arxiv-demo/_search?search_type=dfs_query_then_fetch
+{ "size": 3, "_source": ["title"], "query": { "match": { "abstract": "unlearning" } } }
+
+### 4 · New paper searchable (R4) – chạy PUT, rồi GET ngay và sau khoảng 1 giây
+PUT arxiv-demo/_doc/demo-live-1
+{ "title": "Live demo paper about zebrafish unlearning", "abstract": "Freshness demo.", "year": 2026 }
+GET arxiv-demo/_search
+{ "query": { "match": { "title": "zebrafish" } } }
+DELETE arxiv-demo/_doc/demo-live-1
+
+### 6 · Node failure (R5) – trong terminal: docker stop es02   rồi xem
+GET _cluster/health
+GET _cat/shards/arxiv-demo?v&h=shard,prirep,state,node
+# bật lại: docker start es02
+
+### License (nếu retriever rrf báo lỗi)
+GET _license
+
+# ---- curl tương đương (Terminal trên Mac) ----
+# curl -s "http://localhost:9200/_cat/nodes?v"
+# curl -s "http://localhost:9200/_cat/shards/arxiv-demo?v"
+# curl -s "http://localhost:9200/_cluster/health?pretty"
+# curl -s -H "Content-Type: application/json" -X POST "http://localhost:9200/_analyze?pretty" -d '{"analyzer":"english","text":"Transformers for Language Understanding"}'

@@ -1,0 +1,13 @@
+qid,type,query
+Q01,exact,BERT-base-uncased
+Q02,exact,LoRA low-rank adaptation
+Q03,exact,RLHF
+Q04,exact,GPT-4
+Q05,paraphrase,make AI models forget training data
+Q06,paraphrase,teach a robot by showing it what to do
+Q07,paraphrase,tell whether a picture was made by AI
+Q08,paraphrase,make large models cheap enough to run on a phone
+Q09,vietnamese,học sâu cho ảnh y tế
+Q10,vietnamese,phát hiện tin giả trên mạng xã hội
+Q11,vietnamese,mô hình ngôn ngữ lớn cho tiếng Việt
+Q12,vietnamese,bảo vệ quyền riêng tư khi huấn luyện mô hình

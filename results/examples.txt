@@ -1,0 +1,75 @@
+
+Query: "BERT-base-uncased"   (encode e5: 7716 ms)
+
+── BM25  ·  took 104 ms
+   1. [2607.02259] BamiBERT: A New BERT-based Language Model for Vietnamese
+   2. [2609.33254] BERT4DTI : BERT-based Model for Predicting Drug-Protein Interactions
+   3. [2608.10806] Assessing Reliability of BERT-Based Models on Question Answering Tasks
+   4. [2607.21540] DONDO: Open w2v-BERT Speech-Recognition Base Models for African Languages
+   5. [2606.19638] MiqraBERT: Regression-Based Sentence-BERT Finetuning for Biblical Hebrew Parallel Detecti…
+
+── kNN  ·  took 24 ms
+   1. [2610.26601] BERT Is Already a Denoiser: Cheaply Unlocking Iterative Generation in Masked Language Mod…
+   2. [2610.15028] UltraBERT: Beyond the Limit of BERT Pre-Training
+   3. [2608.05167] CNM-BERT: A Drop-In Structural Embedding for Chinese Characters via Ideographic Descripti…
+   4. [2609.33254] BERT4DTI : BERT-based Model for Predicting Drug-Protein Interactions
+   5. [2606.01747] Construction of Historical Knowledge Graphs Based on BERT and Graph Neural Networks
+
+── Hybrid  ·  took 11 ms
+   1. [2609.33254] BERT4DTI : BERT-based Model for Predicting Drug-Protein Interactions
+   2. [2610.15028] UltraBERT: Beyond the Limit of BERT Pre-Training
+   3. [2606.01747] Construction of Historical Knowledge Graphs Based on BERT and Graph Neural Networks
+   4. [2608.10806] Assessing Reliability of BERT-Based Models on Question Answering Tasks
+   5. [2609.30287] A Mechanistic Study of AI-Text Detection Neurons in Frozen BERT: Sparse Probing and Activ…
+
+Trùng nhau trong top 5: BM25∩kNN = 1, Hybrid∩BM25 = 2, Hybrid∩kNN = 3
+
+Query: "make AI models forget training data"   (encode e5: 7117 ms)
+
+── BM25  ·  took 17 ms
+   1. [2609.34933] Don't Forget! Decomposing the Training Dynamics of Memorization in Language Models
+   2. [2608.07214] Toward a Causal Data Management Ecosystem for Decision Making and Agentic AI
+   3. [2606.07387] Making the Most of Limited Data: Score-Aware Training for Text-to-Music Generation
+   4. [2606.29808] Making Multimodal LLMs Reliable Chart Data Extractors: A Benchmark and Training Framework
+   5. [2608.02705] Can Training Logs Make Model Comparisons More Precise?
+
+── kNN  ·  took 11 ms
+   1. [2610.10519] Why Forget-Only Unlearning Needs Memorization
+   2. [2606.16180] To forget is to preserve: Machine Unlearning for 3D medical image segmentation
+   3. [2607.09696] Mitigating Early Training Collapse in CTR Models
+   4. [2609.16229] Test-Time Unlearning via Sparse Autoencoder
+   5. [2610.02614] What Is Lost in Post-Training? Default Collapse and the Loss of In-Context Steerability A…
+
+── Hybrid  ·  took 12 ms
+   1. [2609.34933] Don't Forget! Decomposing the Training Dynamics of Memorization in Language Models
+   2. [2607.13037] OriginBlame: Record- and Token-Level Data Provenance for AI Training Datasets
+   3. [2608.14855] What to Forget in Unlearning? Forget Set Curation for Language Models
+   4. [2609.06786] When Retain Constraints Conflict: Mitigating Forget-Retain Interference in Tabular Data
+   5. [2610.14148] Memory-Coupled Unlearning for Data-Absent Identity Forgetting
+
+Trùng nhau trong top 5: BM25∩kNN = 0, Hybrid∩BM25 = 1, Hybrid∩kNN = 0
+
+Query: "học sâu cho ảnh y tế"   (encode e5: 6906 ms)
+
+── BM25  ·  took 13 ms
+   1. [2609.29856] A Block Decomposed QUBO Workflow for Chromosome-Y Phylogeny Reconstruction
+   2. [2606.13049] Y-BotFrame: An Extensible Embodied Agent Framework for Quadruped Robot Assistants
+   3. [2605.23147] As X, Do Y: How Persona and Task Combine in Instruction-Tuned LLMs
+   4. [2604.24987] Assessing Y-Axis Influence: Bias in Multimodal Language Models on Chart-to-Table Translat…
+   5. [2607.19675] The \v{C}ern\'y Conjecture for One-Cluster Automata via Annular Spectral Descent
+
+── kNN  ·  took 9 ms
+   1. [2605.04985] Attention-Based Chaotic Self-Supervision for Medical Image Classification
+   2. [2606.23131] Expert Consensus on Criteria for the Automated Assessment of Laparoscopic Camera Navigati…
+   3. [2607.17551] Hierarchy-Aware and Anatomy-Guided Learning for Lung Ultrasound Video Classification
+   4. [2605.27146] Chaos-SSL: An Attention-Based Self-Supervised Learning Framework with Chaotic Transformat…
+   5. [2605.11430] Diabetic Retinopathy Classification using Downscaling Algorithms and Deep Learning
+
+── Hybrid  ·  took 6 ms
+   1. [2609.29856] A Block Decomposed QUBO Workflow for Chromosome-Y Phylogeny Reconstruction
+   2. [2605.04985] Attention-Based Chaotic Self-Supervision for Medical Image Classification
+   3. [2606.13049] Y-BotFrame: An Extensible Embodied Agent Framework for Quadruped Robot Assistants
+   4. [2606.23131] Expert Consensus on Criteria for the Automated Assessment of Laparoscopic Camera Navigati…
+   5. [2605.23147] As X, Do Y: How Persona and Task Combine in Instruction-Tuned LLMs
+
+Trùng nhau trong top 5: BM25∩kNN = 0, Hybrid∩BM25 = 3, Hybrid∩kNN = 2
