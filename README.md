@@ -1,14 +1,13 @@
 # Seminar demo: How Search Engines Scale (Elasticsearch)
 
-Demo and measurements for the Big Data seminar (HCMUT, topic #8: Search Engine) by
-Nguyễn Ngọc Anh · Hồ Vũ Thuận · Lưu Thị Thu.
+Demo and measurements for the Big Data seminar (HCMUT, topic #8: Search Engine)
 
 A 3-node Elasticsearch 8.15 cluster on one laptop indexes the 100,000 newest computer-science
 papers from the arXiv metadata snapshot, then measures what the slides claim: BM25, kNN (HNSW)
 and hybrid (RRF) retrieval, refresh, index size, query latency and node failure.
 
 Related mini-project (full 3.2M-paper system): https://github.com/nanangn57/academic-paper-search ·
-live demo: https://main.d308dqxb724cr5.amplifyapp.com/
+live
 
 ## Results (MacBook, Apple GPU, Docker Desktop)
 
